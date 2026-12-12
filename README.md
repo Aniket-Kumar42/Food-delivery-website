@@ -37,7 +37,9 @@ Make sure MySQL is running on your Mac:
   ```
 
 ### 2. Configure Database Credentials
-Edit `.env` in the project root and set your `MYSQL_PASSWORD`:
+Setup .env: Copy .env.example to .env and fill in the real passwords/API keys.
+    * Mac/Linux: cp .env.example .env
+    * Windows: copy .env.example .env
 ```env
 MYSQL_HOST=127.0.0.1
 MYSQL_PORT=3306
@@ -47,16 +49,30 @@ MYSQL_DATABASE=food_delivery_db
 FLASK_PORT=5050
 ```
 
-### 3. Initialize & Seed MySQL Database
+### 3. Create & Activate venv:
+* Mac/Linux:
 ```bash
+python3 -m venv venv
 source venv/bin/activate
-python database/setup_db.py
+```
+* Windows (PowerShell):
+```bash
+powershellpython -m venv venv; .\venv\Scripts\Activate.ps1
 ```
 *(Alternatively, you can pass credentials directly: `python database/setup_db.py --user root --password YOUR_PASSWORD` or import `database/schema.sql` and `database/seed.sql` inside MySQL Workbench.)*
 
-### 4. Start the Flask Server
+
+### 4. Install Libraries
 ```bash
-source venv/bin/activate
+pip install -r requirements.txt
+```
+### 5. Initialize database schema
+```bash
+python database/setup_db.py
+```
+
+### 6. Start the Flask Server
+```bash
 python backend/app.py
 ```
 Then open **http://127.0.0.1:5050** in your browser!
