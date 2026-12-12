@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Customer Login | CraveSphere</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/auth.css">
+</head>
+<body>
+  <div id="navbar-mount"></div>
+
+  <main class="auth-shell">
+    <div class="container">
+      <div class="auth-card">
+        <div class="auth-visual">
+          <img src="assets/images/margherita-neapolitan.jpg" alt="Wood-Fired Neapolitan Pizza">
+          <div class="auth-visual-content">
+            <span class="pill pill-gold">Secure JWT + MySQL Login</span>
+            <h2>Welcome Back to Hot Kitchen Flavors.</h2>
+            <p>Sign in to confirm orders, process payments, and view your live MySQL order receipts and delivery progress.</p>
+          </div>
+        </div>
+
+        <div class="auth-form-pane">
+          <div class="auth-tabs">
+            <a href="login.html" class="auth-tab active">Login</a>
+            <a href="register.html" class="auth-tab">Register</a>
+          </div>
+
+          <h1 style="font-family:var(--font-display);font-size:1.85rem;margin-bottom:6px;">Sign In</h1>
+          <p style="color:var(--text-secondary);font-size:0.9rem;margin-bottom:20px;">Authenticate against your MySQL customer account.</p>
+
+          <div class="alert-banner" id="auth-alert"></div>
+
+          <form id="login-form" novalidate>
+            <div class="form-group">
+              <label for="login-email">Email Address</label>
+              <input class="form-control" type="email" id="login-email" placeholder="demo@cravesphere.com" required>
+            </div>
+
+            <div class="form-group">
+              <label for="login-password">Password</label>
+              <div class="pw-wrap">
+                <input class="form-control" type="password" id="login-password" placeholder="Enter your password" required>
+                <button type="button" class="pw-toggle" data-toggle-pw="login-password">Show</button>
+              </div>
+            </div>
+
+            <button class="btn btn-primary" type="submit" id="login-submit-btn" style="width:100%;margin-top:6px;">
+              Sign In to CraveSphere →
+            </button>
+          </form>
+
+          <div class="demo-box">
+            <div style="font-size:0.83rem;">
+              <strong style="color:var(--gold);">Demo Viva Account:</strong><br>
+              <span style="font-family:var(--font-mono);color:var(--text-secondary);">demo@cravesphere.com / Demo@123</span>
+            </div>
+            <button type="button" class="btn btn-secondary btn-sm" id="fill-demo-btn">Auto-Fill</button>
+          </div>
+
+          <p style="text-align:center;margin-top:18px;font-size:0.88rem;color:var(--text-secondary);">
+            New customer? <a href="register.html" style="color:var(--accent);font-weight:700;">Create an account</a>
+          </p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div id="footer-mount"></div>
+  <script src="js/app.js"></script>
+  <script src="js/auth.js"></script>
+</body>
+</html>

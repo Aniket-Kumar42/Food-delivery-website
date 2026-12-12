@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Orders &amp; Receipts | CraveSphere</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div id="navbar-mount"></div>
+
+  <main>
+    <div class="container" style="padding:36px 0 60px;">
+      <div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:16px;margin-bottom:28px;">
+        <div>
+          <div class="section-kicker">MySQL Orders &amp; Payments Ledger</div>
+          <h1 class="section-title">Your Order History</h1>
+        </div>
+        <a href="order.html" class="btn btn-primary btn-sm">+ Place New Order</a>
+      </div>
+
+      <div id="orders-container" style="display:flex;flex-direction:column;gap:20px;"></div>
+    </div>
+  </main>
+
+  <div id="footer-mount"></div>
+  <script src="js/app.js"></script>
+  <script src="js/orders.js"></script>
+</body>
+</html>

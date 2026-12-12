@@ -1,0 +1,198 @@
+/* ==========================================================================
+   CraveSphere Order & Menu Explorer Page
+   ========================================================================== */
+
+.order-header {
+  padding: 36px 0 22px;
+}
+
+.filter-bar {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-lg);
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-bottom: 28px;
+}
+
+.filter-top {
+  display: grid;
+  grid-template-columns: 1.5fr auto auto;
+  gap: 12px;
+  align-items: center;
+}
+
+.diet-toggle {
+  display: inline-flex;
+  padding: 4px;
+  border-radius: var(--radius-full);
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--border);
+}
+
+.diet-btn {
+  padding: 7px 14px;
+  border-radius: var(--radius-full);
+  border: none;
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 0.84rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.diet-btn.active {
+  background: var(--accent);
+  color: #fff;
+}
+
+.cat-pills {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.cat-pill {
+  padding: 8px 15px;
+  border-radius: var(--radius-full);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border);
+  color: var(--text-secondary);
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.cat-pill:hover {
+  border-color: var(--border-strong);
+  color: var(--text-primary);
+}
+
+.cat-pill.active {
+  background: rgba(255, 90, 31, 0.18);
+  border-color: var(--accent);
+  color: #ffa17c;
+}
+
+.order-workspace {
+  display: grid;
+  grid-template-columns: 1fr 370px;
+  gap: 28px;
+  align-items: start;
+}
+
+/* Sticky Cart Sidebar */
+.cart-sidebar {
+  position: sticky;
+  top: 94px;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-lg);
+  padding: 22px;
+  box-shadow: var(--shadow-card);
+}
+
+.free-del-bar {
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  background: rgba(16, 185, 129, 0.08);
+  border: 1px solid rgba(16, 185, 129, 0.25);
+  margin-bottom: 16px;
+  font-size: 0.82rem;
+}
+
+.progress-track {
+  height: 6px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+  margin-top: 7px;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent), var(--veg));
+  transition: width 0.3s ease;
+}
+
+.sidebar-items {
+  max-height: 290px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.promo-row {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.promo-chips {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+
+.promo-chip {
+  padding: 4px 9px;
+  border-radius: 6px;
+  border: 1px dashed rgba(255, 176, 32, 0.45);
+  background: rgba(255, 176, 32, 0.08);
+  color: var(--gold);
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.bill-rows {
+  border-top: 1px solid var(--border);
+  padding-top: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 0.88rem;
+}
+
+.bill-line {
+  display: flex;
+  justify-content: space-between;
+  color: var(--text-secondary);
+}
+
+.bill-line.total {
+  border-top: 1px solid var(--border-strong);
+  padding-top: 10px;
+  margin-top: 4px;
+  color: var(--text-primary);
+  font-weight: 800;
+  font-size: 1.06rem;
+}
+
+.bill-line span:last-child {
+  font-family: var(--font-mono);
+}
+
+@media (max-width: 1050px) {
+  .order-workspace {
+    grid-template-columns: 1fr;
+  }
+  .cart-sidebar {
+    position: static;
+  }
+}
+
+@media (max-width: 760px) {
+  .filter-top {
+    grid-template-columns: 1fr;
+  }
+}

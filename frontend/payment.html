@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Checkout &amp; Payment | CraveSphere</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/payment.css">
+</head>
+<body>
+  <div id="navbar-mount"></div>
+
+  <main>
+    <div class="container">
+      <div style="padding-top:34px;" class="no-print">
+        <div class="section-kicker">Step 3 • Payment &amp; Confirmation</div>
+        <h1 class="section-title">Confirm Delivery &amp; Complete Payment</h1>
+      </div>
+
+      <div id="payment-gate" style="display:none;margin:32px 0;"></div>
+
+      <div class="checkout-grid" id="checkout-workspace">
+        <!-- Left: Address & Payment Methods -->
+        <div>
+          <section class="panel">
+            <h2><span>📍</span> Delivery Address</h2>
+            <div class="form-group">
+              <label for="pay-address">Full Street Address, City &amp; Pincode</label>
+              <textarea class="form-control" id="pay-address" rows="2" placeholder="42, 12th Main Road, Indiranagar, Bengaluru - 560038" required></textarea>
+            </div>
+            <div class="form-group" style="margin-bottom:0;">
+              <label for="pay-instructions">Delivery Instructions (Optional)</label>
+              <input class="form-control" type="text" id="pay-instructions" placeholder="Ring bell once, extra tissue &amp; cutlery">
+            </div>
+          </section>
+
+          <section class="panel">
+            <h2><span>💳</span> Select Payment Method</h2>
+
+            <div class="method-tabs" id="payment-method-tabs">
+              <button type="button" class="method-tab active" data-method="UPI">⚡ UPI / QR</button>
+              <button type="button" class="method-tab" data-method="CARD">💳 Card</button>
+              <button type="button" class="method-tab" data-method="NETBANKING">🏦 NetBanking</button>
+              <button type="button" class="method-tab" data-method="COD">💵 Cash on Delivery</button>
+            </div>
+
+            <!-- UPI -->
+            <div class="method-pane active" id="pane-UPI">
+              <div class="upi-box">
+                <div class="qr-frame">
+                  <svg width="118" height="118" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-label="UPI QR">
+                    <rect width="120" height="120" fill="#ffffff"/>
+                    <rect x="8" y="8" width="32" height="32" fill="#111"/>
+                    <rect x="14" y="14" width="20" height="20" fill="#fff"/>
+                    <rect x="18" y="18" width="12" height="12" fill="#111"/>
+                    <rect x="80" y="8" width="32" height="32" fill="#111"/>
+                    <rect x="86" y="14" width="20" height="20" fill="#fff"/>
+                    <rect x="90" y="18" width="12" height="12" fill="#111"/>
+                    <rect x="8" y="80" width="32" height="32" fill="#111"/>
+                    <rect x="14" y="86" width="20" height="20" fill="#fff"/>
+                    <rect x="18" y="90" width="12" height="12" fill="#111"/>
+                    <rect x="48" y="12" width="8" height="8" fill="#111"/>
+                    <rect x="60" y="16" width="12" height="8" fill="#111"/>
+                    <rect x="48" y="30" width="16" height="8" fill="#111"/>
+                    <rect x="12" y="48" width="16" height="8" fill="#111"/>
+                    <rect x="36" y="48" width="12" height="12" fill="#ff5a1f"/>
+                    <rect x="56" y="48" width="16" height="16" fill="#111"/>
+                    <rect x="80" y="48" width="12" height="8" fill="#111"/>
+                    <rect x="98" y="54" width="14" height="14" fill="#111"/>
+                    <rect x="48" y="74" width="14" height="14" fill="#111"/>
+                    <rect x="70" y="76" width="12" height="12" fill="#111"/>
+                    <rect x="88" y="82" width="22" height="10" fill="#111"/>
+                    <rect x="48" y="96" width="24" height="12" fill="#111"/>
+                    <rect x="82" y="98" width="16" height="12" fill="#ff5a1f"/>
+                  </svg>
+                </div>
+                <div>
+                  <h4 style="margin-bottom:6px;">Instant UPI / GPay / PhonePe</h4>
+                  <p style="font-size:0.84rem;color:var(--text-secondary);margin-bottom:12px;">Enter your UPI ID or scan QR to authorize instant payment.</p>
+                  <div class="form-group" style="margin-bottom:0;">
+                    <label for="upi-id-input">UPI ID</label>
+                    <input class="form-control" type="text" id="upi-id-input" value="aniket@okicici" placeholder="username@upi">
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- CARD -->
+            <div class="method-pane" id="pane-CARD">
+              <div class="card-scene">
+                <div class="virtual-card" id="virtual-card-3d">
+                  <div class="card-face front">
+                    <div style="display:flex;justify-content:space-between;align-items:center;">
+                      <span class="pill pill-gold">CRAVESPHERE PAY</span>
+                      <span style="font-weight:800;letter-spacing:0.08em;">VISA</span>
+                    </div>
+                    <div style="font-family:var(--font-mono);font-size:1.25rem;letter-spacing:0.12em;" id="card-preview-num">•••• •••• •••• 4242</div>
+                    <div style="display:flex;justify-content:space-between;font-size:0.8rem;">
+                      <div>
+                        <div style="color:var(--text-muted);font-size:0.68rem;">CARDHOLDER</div>
+                        <div id="card-preview-name" style="font-weight:700;">ANIKET KUMAR</div>
+                      </div>
+                      <div>
+                        <div style="color:var(--text-muted);font-size:0.68rem;">EXPIRES</div>
+                        <div id="card-preview-exp" style="font-family:var(--font-mono);font-weight:700;">09/29</div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="card-face back">
+                    <div class="mag-strip"></div>
+                    <div class="cvv-strip" id="card-preview-cvv">CVV: 742</div>
+                    <div style="padding:0 24px;font-size:0.75rem;color:var(--text-secondary);">Simulated 256-bit tokenized card verification for CSE project demo.</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="card-holder-input">Cardholder Name</label>
+                <input class="form-control" type="text" id="card-holder-input" value="Aniket Kumar">
+              </div>
+              <div class="form-group">
+                <label for="card-number-input">Card Number</label>
+                <input class="form-control" type="text" id="card-number-input" maxlength="19" value="4532 8910 2214 4242">
+              </div>
+              <div class="form-row">
+                <div class="form-group" style="margin-bottom:0;">
+                  <label for="card-exp-input">Expiry (MM/YY)</label>
+                  <input class="form-control" type="text" id="card-exp-input" maxlength="5" value="09/29">
+                </div>
+                <div class="form-group" style="margin-bottom:0;">
+                  <label for="card-cvv-input">CVV</label>
+                  <input class="form-control" type="password" id="card-cvv-input" maxlength="4" value="742">
+                </div>
+              </div>
+            </div>
+
+            <!-- NETBANKING -->
+            <div class="method-pane" id="pane-NETBANKING">
+              <div class="form-group" style="margin-bottom:0;">
+                <label for="netbank-select">Choose Your Bank</label>
+                <select class="form-control" id="netbank-select">
+                  <option value="HDFC Bank">HDFC Bank Retail</option>
+                  <option value="ICICI Bank">ICICI Bank NetBanking</option>
+                  <option value="State Bank of India">State Bank of India (SBI)</option>
+                  <option value="Axis Bank">Axis Bank</option>
+                  <option value="Kotak Mahindra Bank">Kotak Mahindra Bank</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- COD -->
+            <div class="method-pane" id="pane-COD">
+              <div style="padding:16px;border-radius:var(--radius-md);background:rgba(255,176,32,0.08);border:1px solid rgba(255,176,32,0.3);">
+                <h4 style="color:var(--gold);margin-bottom:6px;">Pay via Cash or UPI at Doorstep</h4>
+                <p style="font-size:0.86rem;color:var(--text-secondary);">Payment status will be stored as <strong>PENDING</strong> in MySQL until delivery completion.</p>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <!-- Right: Order Summary & Confirm -->
+        <aside class="panel" style="position:sticky;top:94px;">
+          <h2><span>🧾</span> Order Summary</h2>
+          <div id="pay-items-list" style="display:flex;flex-direction:column;gap:10px;margin-bottom:16px;"></div>
+
+          <div style="display:flex;gap:8px;margin-bottom:14px;">
+            <input class="form-control" type="text" id="pay-promo-input" placeholder="Promo code" style="padding:9px 12px;font-size:0.86rem;">
+            <button type="button" class="btn btn-secondary btn-sm" id="pay-apply-promo">Apply</button>
+          </div>
+
+          <div style="border-top:1px solid var(--border);padding-top:14px;display:flex;flex-direction:column;gap:8px;font-size:0.9rem;">
+            <div style="display:flex;justify-content:space-between;color:var(--text-secondary);">
+              <span>Subtotal</span><span id="pay-subtotal" style="font-family:var(--font-mono);">₹0</span>
+            </div>
+            <div style="display:flex;justify-content:space-between;color:var(--veg);">
+              <span>Discount</span><span id="pay-discount" style="font-family:var(--font-mono);">-₹0</span>
+            </div>
+            <div style="display:flex;justify-content:space-between;color:var(--text-secondary);">
+              <span>GST (5%)</span><span id="pay-tax" style="font-family:var(--font-mono);">₹0</span>
+            </div>
+            <div style="display:flex;justify-content:space-between;color:var(--text-secondary);">
+              <span>Delivery Fee</span><span id="pay-delivery" style="font-family:var(--font-mono);">₹0</span>
+            </div>
+            <div style="display:flex;justify-content:space-between;font-weight:800;font-size:1.12rem;padding-top:10px;border-top:1px solid var(--border-strong);">
+              <span>Grand Total</span><span id="pay-total" style="font-family:var(--font-mono);color:var(--gold);">₹0</span>
+            </div>
+          </div>
+
+          <div class="alert-banner" id="pay-alert" style="margin-top:14px;"></div>
+
+          <button type="button" class="btn btn-primary" id="confirm-pay-btn" style="width:100%;margin-top:18px;">
+            Confirm Order &amp; Pay →
+          </button>
+          <p style="font-size:0.76rem;color:var(--text-muted);text-align:center;margin-top:10px;">
+            Persists atomically to MySQL tables: <code>orders</code>, <code>order_items</code> &amp; <code>payments</code>
+          </p>
+        </aside>
+      </div>
+
+      <!-- Confirmation Receipt View (Shown after checkout) -->
+      <div id="order-confirmation-view" style="display:none;"></div>
+    </div>
+  </main>
+
+  <div id="footer-mount"></div>
+  <script src="js/app.js"></script>
+  <script src="js/payment.js"></script>
+</body>
+</html>

@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CraveSphere | Gourmet Food Delivery Platform</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/home.css">
+</head>
+<body>
+  <div id="navbar-mount"></div>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="hero-eyebrow">
+            <span class="pulse-dot"></span>
+            <span>Live Cloud Kitchen • 30-Min Express Delivery</span>
+          </div>
+          <h1 class="hero-title">
+            Crafted Flames, <em>Delivered Hot</em> to Your Door.
+          </h1>
+          <p class="hero-subtitle">
+            From royal Hyderabadi dum biryani to 450°C wood-fired Neapolitan pizza — explore chef-curated dishes backed by real-time MySQL order &amp; payment tracking.
+          </p>
+
+          <!-- Interactive Live Search -->
+          <div class="hero-search-wrap">
+            <div class="hero-search-box">
+              <span>🔍</span>
+              <input
+                type="text"
+                id="hero-search-input"
+                placeholder="Search biryani, truffle burger, pizza, lava cake..."
+                autocomplete="off"
+              >
+              <a href="order.html" class="btn btn-primary btn-sm" id="hero-search-go">Explore Menu</a>
+            </div>
+            <div class="hero-search-results" id="hero-search-results"></div>
+          </div>
+
+          <div class="hero-cta-row">
+            <a href="order.html" class="btn btn-primary">Order Now →</a>
+            <a href="register.html" class="btn btn-secondary">Create Customer Account</a>
+          </div>
+
+          <div class="hero-stats">
+            <div class="hero-stat">
+              <strong>24 mins</strong>
+              <span>Avg. Doorstep ETA</span>
+            </div>
+            <div class="hero-stat">
+              <strong>4.9 ★</strong>
+              <span>Verified Dish Rating</span>
+            </div>
+            <div class="hero-stat">
+              <strong>3NF MySQL</strong>
+              <span>ACID Order Ledger</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3D Interactive Hero Visual -->
+        <div class="hero-visual">
+          <div class="floating-card top-left">
+            <div style="font-size:0.75rem;color:var(--text-secondary);">Live Kitchen Queue</div>
+            <div style="font-weight:800;font-size:0.96rem;color:var(--veg);">● 9 Signature Dishes Ready</div>
+          </div>
+
+          <div class="hero-frame" id="hero-tilt-card">
+            <img src="assets/images/hero-feast.jpg" alt="CraveSphere gourmet feast spread">
+          </div>
+
+          <div class="floating-card bottom-right">
+            <div style="font-size:0.75rem;color:var(--text-secondary);">Special Student Offer</div>
+            <div style="font-weight:800;font-size:0.95rem;color:var(--gold);">Use FINALYEAR50 • 50% OFF</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Category & Signature Menu Showcase -->
+    <section class="section" id="showcase">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="section-kicker">Chef's Interactive Menu</div>
+            <h2 class="section-title">Browse by Craving</h2>
+          </div>
+          <a href="order.html" class="btn btn-secondary btn-sm">Open Full Filterable Menu →</a>
+        </div>
+
+        <div class="category-strip" id="home-category-strip">
+          <button class="cat-card active" data-category="All" type="button">
+            <span class="cat-icon">✨</span>
+            <div>
+              <strong>All Dishes</strong>
+              <div style="font-size:0.78rem;color:var(--text-secondary);">Full Collection</div>
+            </div>
+          </button>
+          <button class="cat-card" data-category="Indian Royal" type="button">
+            <span class="cat-icon">🍛</span>
+            <div>
+              <strong>Indian Royal</strong>
+              <div style="font-size:0.78rem;color:var(--text-secondary);">Biryani &amp; Curries</div>
+            </div>
+          </button>
+          <button class="cat-card" data-category="Artisanal Burgers" type="button">
+            <span class="cat-icon">🍔</span>
+            <div>
+              <strong>Burgers</strong>
+              <div style="font-size:0.78rem;color:var(--text-secondary);">Brioche Smash</div>
+            </div>
+          </button>
+          <button class="cat-card" data-category="Wood-Fired Pizza" type="button">
+            <span class="cat-icon">🍕</span>
+            <div>
+              <strong>Wood-Fired</strong>
+              <div style="font-size:0.78rem;color:var(--text-secondary);">Sourdough Crust</div>
+            </div>
+          </button>
+          <button class="cat-card" data-category="Asian Bowls" type="button">
+            <span class="cat-icon">🥢</span>
+            <div>
+              <strong>Asian Bowls</strong>
+              <div style="font-size:0.78rem;color:var(--text-secondary);">Wok &amp; Noodles</div>
+            </div>
+          </button>
+          <button class="cat-card" data-category="Desserts & Shakes" type="button">
+            <span class="cat-icon">🍫</span>
+            <div>
+              <strong>Desserts</strong>
+              <div style="font-size:0.78rem;color:var(--text-secondary);">Molten &amp; Sweet</div>
+            </div>
+          </button>
+        </div>
+
+        <div id="home-db-warning" class="alert-banner error"></div>
+        <div class="menu-grid" id="home-menu-grid"></div>
+      </div>
+    </section>
+
+    <!-- Interactive Order Journey Simulator -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="section-kicker">Interactive Workflow</div>
+            <h2 class="section-title">From Kitchen Flame to Your Table</h2>
+          </div>
+          <span class="pill pill-accent">Click any stage to preview</span>
+        </div>
+
+        <div class="journey-grid">
+          <div class="journey-steps" id="journey-steps">
+            <div class="journey-step active" data-step="0">
+              <span class="step-num">01</span>
+              <div>
+                <h4>Pick &amp; Customize Your Feast</h4>
+                <p style="font-size:0.86rem;color:var(--text-secondary);">Filter by Pure Veg, spice level, or category and build your basket in real time.</p>
+              </div>
+            </div>
+            <div class="journey-step" data-step="1">
+              <span class="step-num">02</span>
+              <div>
+                <h4>Atomic MySQL Checkout &amp; Payment</h4>
+                <p style="font-size:0.86rem;color:var(--text-secondary);">Pay via UPI, Card, NetBanking, or COD — persisted inside a transactional SQL ledger.</p>
+              </div>
+            </div>
+            <div class="journey-step" data-step="2">
+              <span class="step-num">03</span>
+              <div>
+                <h4>Fresh Flame Preparation</h4>
+                <p style="font-size:0.86rem;color:var(--text-secondary);">Our chefs fire up your order fresh in sealed thermal copper &amp; stone-oven packaging.</p>
+              </div>
+            </div>
+            <div class="journey-step" data-step="3">
+              <span class="step-num">04</span>
+              <div>
+                <h4>Express Doorstep Handover</h4>
+                <p style="font-size:0.86rem;color:var(--text-secondary);">Track live delivery status and download your itemized tax invoice anytime.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="journey-preview">
+            <div>
+              <span class="pill pill-gold" id="journey-badge">STAGE 1 OF 4 • ORDER SELECTION</span>
+              <h3 style="font-size:1.55rem;margin:14px 0 8px;" id="journey-title">Real-Time Menu &amp; Cart Sync</h3>
+              <p style="color:var(--text-secondary);font-size:0.94rem;" id="journey-desc">
+                Every dish price and availability flag is fetched live from MySQL `menu_items`, ensuring zero stale prices or cart mismatches.
+              </p>
+            </div>
+
+            <div class="route-track">
+              <div class="route-line"><div class="route-fill" id="journey-fill" style="width:12%;"></div></div>
+              <div class="route-node done" data-node="0">🍽️</div>
+              <div class="route-node" data-node="1">💳</div>
+              <div class="route-node" data-node="2">👨‍🍳</div>
+              <div class="route-node" data-node="3">🛵</div>
+            </div>
+
+            <div style="display:flex;justify-content:space-between;align-items:center;padding-top:16px;border-top:1px solid var(--border);flex-wrap:wrap;gap:10px;">
+              <span style="font-family:var(--font-mono);font-size:0.82rem;color:var(--text-secondary);" id="journey-sql-hint">
+                SQL: SELECT * FROM menu_items WHERE is_available = TRUE;
+              </span>
+              <a href="order.html" class="btn btn-primary btn-sm">Try It Live →</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Promo Codes -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="section-kicker">Instant Savings</div>
+            <h2 class="section-title">Click to Copy Active Offers</h2>
+          </div>
+        </div>
+
+        <div class="promo-grid">
+          <div class="promo-card">
+            <span class="pill pill-accent">NEW USER SPECIAL</span>
+            <h3>Flat 20% Off Your First Feast</h3>
+            <p style="font-size:0.86rem;color:var(--text-secondary);">Valid on orders above ₹199. Max discount ₹150.</p>
+            <button class="promo-code-btn" type="button" data-copy-promo="WELCOME20">
+              <span>WELCOME20</span>
+              <span>Copy &amp; Apply</span>
+            </button>
+          </div>
+          <div class="promo-card">
+            <span class="pill pill-gold">CSE PROJECT SPECIAL</span>
+            <h3>Mega 50% Campus Discount</h3>
+            <p style="font-size:0.86rem;color:var(--text-secondary);">Valid on orders above ₹399. Max discount ₹200.</p>
+            <button class="promo-code-btn" type="button" data-copy-promo="FINALYEAR50">
+              <span>FINALYEAR50</span>
+              <span>Copy &amp; Apply</span>
+            </button>
+          </div>
+          <div class="promo-card">
+            <span class="pill pill-green">ZERO DELIVERY FEE</span>
+            <h3>Free Express Delivery</h3>
+            <p style="font-size:0.86rem;color:var(--text-secondary);">Unlock free doorstep delivery on orders above ₹149.</p>
+            <button class="promo-code-btn" type="button" data-copy-promo="FREEDEL">
+              <span>FREEDEL</span>
+              <span>Copy &amp; Apply</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Final Year CSE Project System Architecture -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="section-kicker">System Engineering</div>
+            <h2 class="section-title">Final Year CSE 3-Tier Architecture</h2>
+          </div>
+        </div>
+
+        <div class="arch-grid">
+          <div class="arch-card">
+            <span class="pill pill-accent">Tier 1 • Presentation</span>
+            <h4>HTML5, CSS3 &amp; Vanilla JS</h4>
+            <p>Responsive multi-page SPA-like UX with localStorage cart sync, 3D card previews, and zero external JS frameworks.</p>
+          </div>
+          <div class="arch-card">
+            <span class="pill pill-gold">Tier 2 • Application API</span>
+            <h4>Python Flask + JWT Auth</h4>
+            <p>RESTful endpoints with Werkzeug PBKDF2 password hashing, server-side price verification, and CORS support.</p>
+          </div>
+          <div class="arch-card">
+            <span class="pill pill-green">Tier 3 • Persistence</span>
+            <h4>MySQL 3NF Relational DB</h4>
+            <p>Normalized schema (`customers`, `menu_items`, `orders`, `order_items`, `payments`) with foreign keys &amp; ACID commits.</p>
+          </div>
+          <div class="arch-card">
+            <span class="pill">Security &amp; Integrity</span>
+            <h4>Tamper-Proof Transactions</h4>
+            <p>Cart totals are recomputed server-side from MySQL prices and committed atomically across orders &amp; payments.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Dish Quick View Modal -->
+  <div class="modal-backdrop" id="dish-modal-backdrop">
+    <div class="modal-card" id="dish-modal-content"></div>
+  </div>
+
+  <div id="footer-mount"></div>
+
+  <script src="js/app.js"></script>
+  <script src="js/home.js"></script>
+</body>
+</html>

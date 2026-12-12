@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Menu &amp; Order | CraveSphere</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/order.css">
+</head>
+<body>
+  <div id="navbar-mount"></div>
+
+  <main>
+    <div class="container">
+      <div class="order-header">
+        <div class="section-kicker">Freshly Prepared Menu</div>
+        <h1 class="section-title">Explore Dishes &amp; Build Your Order</h1>
+        <p style="color:var(--text-secondary);font-size:0.95rem;margin-top:6px;">
+          All items are loaded live from the MySQL <code style="color:var(--gold);">menu_items</code> table. Add items to your cart and proceed to checkout.
+        </p>
+      </div>
+
+      <!-- Filter & Search Controls -->
+      <section class="filter-bar">
+        <div class="filter-top">
+          <input
+            type="text"
+            class="form-control"
+            id="menu-search-input"
+            placeholder="🔍 Search dishes by name, ingredient, or cuisine..."
+          >
+
+          <div class="diet-toggle" id="diet-toggle-group">
+            <button type="button" class="diet-btn active" data-veg="all">All</button>
+            <button type="button" class="diet-btn" data-veg="true">🟢 Pure Veg</button>
+            <button type="button" class="diet-btn" data-veg="false">🔴 Non-Veg</button>
+          </div>
+
+          <select class="form-control" id="menu-sort-select" style="min-width:190px;">
+            <option value="popular">Sort: Most Popular</option>
+            <option value="price_asc">Price: Low to High</option>
+            <option value="price_desc">Price: High to Low</option>
+            <option value="rating">Top Rated</option>
+            <option value="prep_time">Fastest Prep Time</option>
+          </select>
+        </div>
+
+        <div class="cat-pills" id="order-cat-pills">
+          <button type="button" class="cat-pill active" data-cat="All">All Cuisines</button>
+          <button type="button" class="cat-pill" data-cat="Indian Royal">Indian Royal</button>
+          <button type="button" class="cat-pill" data-cat="Artisanal Burgers">Artisanal Burgers</button>
+          <button type="button" class="cat-pill" data-cat="Wood-Fired Pizza">Wood-Fired Pizza</button>
+          <button type="button" class="cat-pill" data-cat="Asian Bowls">Asian Bowls</button>
+          <button type="button" class="cat-pill" data-cat="Desserts & Shakes">Desserts &amp; Shakes</button>
+        </div>
+      </section>
+
+      <div id="order-db-alert" class="alert-banner error"></div>
+
+      <!-- Main Menu + Sticky Cart Sidebar -->
+      <div class="order-workspace">
+        <div>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">
+            <span style="color:var(--text-secondary);font-size:0.88rem;" id="menu-result-count">Loading menu...</span>
+          </div>
+          <div class="menu-grid" id="order-menu-grid"></div>
+        </div>
+
+        <aside class="cart-sidebar">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+            <h2 style="font-size:1.22rem;">Live Order Cart</h2>
+            <button type="button" class="btn btn-ghost btn-sm" id="clear-cart-btn">Clear</button>
+          </div>
+
+          <div class="free-del-bar" id="free-del-bar">
+            <span id="free-del-text">Add ₹499 for FREE delivery</span>
+            <div class="progress-track"><div class="progress-fill" id="free-del-fill" style="width:0%;"></div></div>
+          </div>
+
+          <div class="sidebar-items" id="sidebar-cart-items"></div>
+
+          <div class="promo-row">
+            <input type="text" class="form-control" id="promo-input" placeholder="Promo code (e.g. WELCOME20)" style="padding:9px 12px;font-size:0.86rem;">
+            <button type="button" class="btn btn-secondary btn-sm" id="apply-promo-btn">Apply</button>
+          </div>
+
+          <div class="promo-chips">
+            <button type="button" class="promo-chip" data-chip="WELCOME20">WELCOME20</button>
+            <button type="button" class="promo-chip" data-chip="FINALYEAR50">FINALYEAR50</button>
+            <button type="button" class="promo-chip" data-chip="FREEDEL">FREEDEL</button>
+          </div>
+
+          <div id="promo-feedback" style="font-size:0.8rem;margin-bottom:10px;min-height:18px;"></div>
+
+          <div class="bill-rows">
+            <div class="bill-line"><span>Item Subtotal</span><span id="bill-subtotal">₹0</span></div>
+            <div class="bill-line" style="color:var(--veg);"><span>Promo Discount</span><span id="bill-discount">-₹0</span></div>
+            <div class="bill-line"><span>GST (5%)</span><span id="bill-tax">₹0</span></div>
+            <div class="bill-line"><span>Express Delivery</span><span id="bill-delivery">₹39</span></div>
+            <div class="bill-line total"><span>Total Payable</span><span style="color:var(--gold);" id="bill-total">₹0</span></div>
+          </div>
+
+          <button type="button" class="btn btn-primary" id="proceed-payment-btn" style="width:100%;margin-top:18px;">
+            Proceed to Payment →
+          </button>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <!-- Dish Quick View Modal -->
+  <div class="modal-backdrop" id="order-modal-backdrop">
+    <div class="modal-card" id="order-modal-content"></div>
+  </div>
+
+  <div id="footer-mount"></div>
+  <script src="js/app.js"></script>
+  <script src="js/order.js"></script>
+</body>
+</html>
